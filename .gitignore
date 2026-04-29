@@ -1,0 +1,6 @@
+.vercel
+node_modules
+.DS_Store
+
+# Local visual QA screenshots, not production assets
+assets/portfolio-*-check.png
