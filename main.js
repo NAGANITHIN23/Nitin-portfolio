@@ -268,6 +268,19 @@ function githubIcon() {
   `;
 }
 
+function externalLinkIcon() {
+  return `
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M7 17 17 7" />
+      <path d="M9 7h8v8" />
+    </svg>
+  `;
+}
+
+function projectLinkIcon(project) {
+  return project.variant === "publication" ? externalLinkIcon() : githubIcon();
+}
+
 function renderProjects() {
   const domains = document.querySelector(".domain-list");
   const title = document.querySelector(".project-heading h2");
@@ -295,7 +308,7 @@ function renderProjects() {
           <div class="card-footer">
             ${project.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}
             <a class="github-link" href="${project.href || "https://github.com/NAGANITHIN23"}" target="_blank" rel="noreferrer" aria-label="${project.name} link" data-cursor="link">
-              ${githubIcon()}
+              ${projectLinkIcon(project)}
             </a>
           </div>
         </article>
